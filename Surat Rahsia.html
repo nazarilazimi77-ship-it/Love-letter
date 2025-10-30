@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Nurul Farina 💌</title>
+  <style>
+    :root{
+      --bg:#0f0f14; --card:#171822; --soft:#222336; --text:#f6f7fb; --muted:#b7b9c9; --accent:#ff4d6d;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,'Helvetica Neue',Arial;
+         background:radial-gradient(1200px 800px at 50% -200px,#1b1c2a 0%,#0f0f14 60%), var(--bg); color:var(--text)}
+    .container{max-width:860px; margin:0 auto; padding:28px 16px 80px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+          border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:24px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    .title{font-weight:800; font-size:clamp(28px,4vw,44px); letter-spacing:.3px; line-height:1.1; margin:6px 0 8px}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 12px; border-radius:999px;
+          background:rgba(255,77,109,.1); color:#ffd8e0; border:1px solid rgba(255,77,109,.25); font-size:12px}
+    .row{display:flex; flex-wrap:wrap; gap:16px}
+    .col{flex:1 1 280px}
+    button{cursor:pointer; border:none; border-radius:12px; padding:12px 16px; font-weight:700;
+           color:#12121a; background:#ffd6e0; transition:transform .08s ease, box-shadow .2s ease}
+    button:hover{transform:translateY(-1px); box-shadow:0 6px 22px rgba(255,214,224,.25)}
+    button.secondary{background:#d6e7ff}
+    button.ghost{background:transparent; color:#ffd6e0; border:1px solid rgba(255,214,224,.4)}
+    .heart{position:fixed; width:18px; height:18px; pointer-events:none; transform:translate(-50%,-50%); animation:float 2.8s ease-in forwards}
+    .heart::before, .heart::after{content:""; position:absolute; width:10px; height:16px; background:var(--accent); border-radius:10px 10px 0 0}
+    .heart::before{left:8px; transform:rotate(-45deg); transform-origin:0 100%}
+    .heart::after{left:0; transform:rotate(45deg); transform-origin:100% 100%}
+    @keyframes float{0%{opacity:1; transform:translate(-50%,-50%) scale(.9)} 70%{opacity:1} 100%{opacity:0; transform:translate(-50%,-180%) scale(1.4)}}
+    .reasons{list-style:none; padding:0; margin:0}
+    .reasons li{background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06);
+                padding:14px 14px; margin:10px 0; border-radius:12px}
+    .type{min-height:64px; white-space:pre-wrap}
+    .footer{opacity:.7; font-size:12px; margin-top:18px}
+    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+    .mini{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
+          border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px}
+    .count{font-variant-numeric:tabular-nums; font-weight:800; font-size:20px}
+    a.link{color:#ffd6e0}
+    .hide{display:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <span class="pill">💘 a small website for <span id="toName-pill">Nurul Farina</span></span>
+      <h1 class="title" id="headline">Hi, Nurul Farina.</h1>
+      <p class="muted" id="subtitle">I made this because I think you're special.</p>
+
+      <div class="row" style="margin-top:12px">
+        <div class="col">
+          <div class="mini">
+            <div class="muted" style="margin-bottom:4px">Typewriter letter</div>
+            <div id="typewriter" class="type"></div>
+            <div class="row" style="gap:8px; margin-top:10px">
+              <button id="startBtn">Start</button>
+              <button id="revealBtn" class="secondary">Reveal 10 reasons</button>
+              <button id="copyBtn" class="ghost">Copy note</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="mini">
+            <div class="muted" style="margin-bottom:6px">Dedication</div>
+            <div class="count">For my dearest <strong>Nurul Farina</strong> 💖</div>
+            <div class="footer">This page is just a tiny way to say you feel like home.</div>
+          </div>
+
+          <div class="mini" style="margin-top:12px">
+            <div class="muted" style="margin-bottom:6px">Share this page</div>
+            <div class="grid">
+              <button id="shareBtn">Share</button>
+              <button id="installBtn" class="secondary">Install to Home Screen</button>
+            </div>
+            <div class="footer">Tip: add this page to your Home Screen and open it when you miss me 😉</div>
+          </div>
+        </div>
+      </div>
+
+      <ul id="reasons" class="reasons hide"></ul>
+
+      <p class="footer">Made with ❤️ + a bit of JavaScript. <a class="link" href="#" id="how">How it works</a></p>
+    </div>
+  </div>
+
+  <script>
+    // ===== Fixed name (no URL params) =====
+    const toName = 'Nurul Farina';
+
+    // Update headings
+    document.getElementById('toName-pill').textContent = toName;
+    document.getElementById('headline').textContent = `Hi, ${toName}.`;
+    document.getElementById('subtitle').textContent = "I made this because I think you're special.";
+
+    // ===== Typewriter Letter =====
+    const letter = `Dear ${toName},\n\nI’m not the best with fancy words, so I wrote a tiny site instead.\nEvery time I think of you, ordinary minutes feel brighter.\nI like how you laugh at the smallest things, and how you remember the details I forget.\n\nIf life is a long road, I want to walk it beside you—slow, soft, and sure.\nWhen the day is heavy, I’ll be your light. When you’re tired, I’ll be your rest.\n\nNo matter where we are, you feel like home.\n\nAlways,\nme`;
+
+    const typeEl = document.getElementById('typewriter');
+    const startBtn = document.getElementById('startBtn');
+    const revealBtn = document.getElementById('revealBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    let i = 0, typing = false;
+    function typeNext(){
+      if(i < letter.length){
+        typeEl.textContent += letter[i++];
+        if(letter[i-1] !== ' ' && Math.random() < 0.18) spawnHeart();
+        const ch = letter[i-1];
+        const delay = (ch==='\n') ? 380 : (',.;'.includes(ch) ? 140 : 28 + Math.random()*60);
+        setTimeout(typeNext, delay);
+      } else { typing = false; }
+    }
+    startBtn.onclick = () => { if(typing) return; typing = true; typeEl.textContent=''; i=0; typeNext(); };
+
+    // ===== Cute hearts =====
+    function spawnHeart(){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const x = Math.random()*window.innerWidth;
+      const y = window.innerHeight - 20;
+      h.style.left = x+ 'px';
+      h.style.top  = y+ 'px';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 2900);
+    }
+    document.addEventListener('click', ()=>{ for(let n=0;n<4;n++) setTimeout(spawnHeart, n*60); });
+
+    // ===== Reasons List =====
+    const reasons = [
+      `You turn ordinary days into soft sunsets.`,
+      `Your smile should honestly be illegal.`,
+      `You listen. Not just to words, but to the quiet in-between.`,
+      `You make me want to be kinder—to myself, to the world.`,
+      `Coffee tastes better when you’re near.`,
+      `I love how you say my name.`,
+      `You’re beautiful in ways cameras can’t catch.`,
+      `You feel like home after a long day.`,
+      `You make the future feel less scary.`,
+      `With you, even silence is warm.`
+    ];
+    const ul = document.getElementById('reasons');
+    reasons.forEach((r,idx)=>{
+      const li = document.createElement('li');
+      li.textContent = `${idx+1}. ${r}`;
+      ul.appendChild(li);
+    });
+    revealBtn.onclick = ()=>{ ul.classList.toggle('hide'); };
+
+    // ===== Copy Note =====
+    copyBtn.onclick = async ()=>{
+      try{
+        await navigator.clipboard.writeText(letter);
+        copyBtn.textContent='Copied!';
+        setTimeout(()=>copyBtn.textContent='Copy note',1800);
+      }catch{ alert('Copy failed'); }
+    }
+
+    // ===== Share & Install (PWA-lite) =====
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.onclick = async ()=>{
+      const url = location.href.split('#')[0];
+      const msg = `Open this 💌 I made for you → ${url}`;
+      if(navigator.share){
+        try{ await navigator.share({title:'For You 💌', text:msg, url}); }catch{}
+      } else {
+        try{ await navigator.clipboard.writeText(msg);
+             shareBtn.textContent='Link copied';
+             setTimeout(()=>shareBtn.textContent='Share',1500);
+        }catch{}
+      }
+    }
+
+    const installBtn = document.getElementById('installBtn');
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault(); deferredPrompt = e; installBtn.disabled = false;
+    });
+    installBtn.onclick = async ()=>{
+      if(!deferredPrompt) return alert('Open in Chrome and try again.');
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if(outcome==='accepted'){ installBtn.textContent='Installed'; }
+    };
+
+    // ===== Tiny help =====
+    document.getElementById('how').onclick = (e)=>{
+      e.preventDefault();
+      alert('Tap Start to play the letter • Tap anywhere for hearts • Reveal reasons to show 10 lines.');
+    }
+  </script>
+</body>
+</html>
